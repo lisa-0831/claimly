@@ -98,6 +98,9 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <div aria-hidden="true" className="airport-wash">
+        <img alt="" src={`${import.meta.env.BASE_URL}airport.jpeg`} />
+      </div>
       <Sidebar claim={claim} flight={flight} onReset={reset} onStep={goTo} step={step} today={today} />
       <main>
         <MobileHeader onReset={reset} onStep={goTo} step={step} />

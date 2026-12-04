@@ -59,6 +59,13 @@
   min-height: 100dvh;
   display: flex;
   background: var(--paper);
+  isolation: isolate;
+}
+
+/* Wide, short frames only — about 17:9 and wider, like a short desktop window.
+   Taller frames keep the plain paper canvas. */
+.airport-wash {
+  display: none;
 }
 
 .sidebar {
@@ -253,6 +260,7 @@ main {
   justify-content: space-between;
   padding: 0 56px;
   border-bottom: 1px solid var(--rule);
+  background: var(--paper);
   font-size: 13px;
   color: var(--ink-secondary);
 }
@@ -1355,6 +1363,7 @@ main {
   gap: 24px;
   padding: 18px 56px;
   border-top: 1px solid var(--rule);
+  background: var(--paper);
   font-size: 12px;
   line-height: 1.45;
   color: var(--ink-muted);
@@ -1551,6 +1560,44 @@ main {
   line-height: 1.4;
   text-align: right;
   white-space: normal;
+}
+
+/* Photo sits on the right and dissolves leftward into the copy.
+   Opacity keeps the whole image translucent over the paper. */
+@media (min-aspect-ratio: 17/9) and (min-width: 1200px) {
+  .airport-wash {
+    display: block;
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 248px;
+    pointer-events: none;
+    opacity: 0.5;
+    -webkit-mask-image: linear-gradient(
+      to left,
+      #000 0,
+      rgb(0 0 0 / 0.82) 14vw,
+      rgb(0 0 0 / 0.28) 30vw,
+      transparent 48vw
+    );
+    mask-image: linear-gradient(
+      to left,
+      #000 0,
+      rgb(0 0 0 / 0.82) 14vw,
+      rgb(0 0 0 / 0.28) 30vw,
+      transparent 48vw
+    );
+  }
+
+  .airport-wash img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 64%;
+  }
 }
 
 /* ---------- Mobile Responsive ---------- */
