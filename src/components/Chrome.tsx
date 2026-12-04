@@ -79,7 +79,7 @@ export function Sidebar({
           <strong>Rules first. Clarity always.</strong>
         </div>
         <p>
-          The result follows the facts you enter and cites the rule beside it. This is an educational MVP: legal information, not legal advice, and not an official EU or French service.
+          <strong>Disclaimer:</strong> This check provides general legal information based on the details you enter. It is not legal advice, does not guarantee compensation, and is not an official service of the European Union or France.
         </p>
       </div>
     </aside>
@@ -114,7 +114,7 @@ export function MobileHeader({
         <span className="mono-label">STEP 0{step + 1} / 04</span>
       </div>
       <p className="mobile-legal">
-        Educational MVP. Not legal advice, not a filing service, and not an official EU or French service.
+        <strong>Disclaimer:</strong> Not legal advice or an official EU or French service.
       </p>
       <div className="mobile-progress-track" aria-hidden="true">
         <span style={{ width: `${(step + 1) * 25}%` }} />
@@ -174,12 +174,14 @@ export function PageIntro({
   mobileTitle,
   description,
   mobileDescription,
+  mobileNote,
 }: {
   desktopLabel: string;
   title: string;
   mobileTitle?: string;
   description: string;
   mobileDescription?: string;
+  mobileNote?: string;
 }) {
   return (
     <div className="page-intro">
@@ -192,6 +194,7 @@ export function PageIntro({
         <span className="desktop-title">{description}</span>
         <span className="mobile-title">{mobileDescription ?? description}</span>
       </p>
+      {mobileNote ? <p className="intro-note">{mobileNote}</p> : null}
     </div>
   );
 }
@@ -219,13 +222,13 @@ export function StickyAction({
   onClick,
 }: {
   children: ReactNode;
-  note: string;
+  note?: string;
   onClick: () => void;
 }) {
   return (
     <div className="sticky-action">
       <PrimaryButton onClick={onClick}>{children}</PrimaryButton>
-      <span>{note}</span>
+      {note ? <span>{note}</span> : null}
     </div>
   );
 }

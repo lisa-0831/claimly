@@ -313,6 +313,11 @@ main {
   max-width: 680px;
 }
 
+.intro-note {
+  display: none;
+  margin: 0;
+}
+
 .mobile-title,
 .mobile-only,
 .mobile-only-inline,
@@ -1565,6 +1570,10 @@ main {
   }
 
   .mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    flex: none;
     flex-direction: column;
     gap: 10px;
     padding: 16px 20px 14px;
@@ -1621,6 +1630,14 @@ main {
   .page-intro {
     padding-bottom: 20px;
     margin-bottom: 24px;
+  }
+
+  .intro-note {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
   }
 
   .page-intro h1 {

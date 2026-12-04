@@ -102,6 +102,7 @@ export function FlightDetails({
         desktopLabel="STEP 01 / FLIGHT DETAILS"
         description="Enter the facts the regulation actually uses. Route text is not treated as proof of jurisdiction or distance."
         mobileDescription="Enter the facts used by the regulation. Nothing is inferred from the route text."
+        mobileNote="Free · No account needed"
         mobileTitle="What happened to your flight?"
         title="Your flight was disrupted. Let's check what you're owed."
       />
@@ -448,9 +449,7 @@ export function FlightDetails({
         )}
       </div>
 
-      <StickyAction note="Free · No account needed" onClick={onNext}>
-        Check eligibility
-      </StickyAction>
+      <StickyAction onClick={onNext}>Check eligibility</StickyAction>
     </>
   );
 }
