@@ -146,6 +146,13 @@ test.describe("desktop compensation check", () => {
     await expect(draft).toContainText("4h 35m");
     await expect(draft).toContainText("[YOUR FULL NAME]");
     await expect(draft).not.toContainText("4h 30m");
+    await expect(draft).not.toContainText("Please reply in writing");
+    await expect(draft).not.toContainText("This draft has not been sent");
+    await expect(
+      page.getByText(
+        "This is a draft. Claimly has not sent this letter. Please review it before sending it to your airline.",
+      ),
+    ).toBeVisible();
     await draft.fill("Edited draft for NW 452");
     await page.getByRole("button", { name: "Copy text" }).click();
     await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();

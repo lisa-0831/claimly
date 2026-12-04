@@ -32,6 +32,10 @@ describe("letters", () => {
     expect(letter).toContain("EUR 600");
     expect(letter).toContain("[YOUR FULL NAME]");
     expect(letter).toContain("[BOOKING REFERENCE]");
+    expect(letter).toContain("Kind regards");
+    expect(letter).not.toContain("Please reply in writing");
+    expect(letter).not.toContain("This draft has not been sent");
+    expect(letter).not.toContain("Draft prepared in Claimly");
     expect(letter).not.toContain("ABC123");
     expect(letterFilename("NW 452", "initial-claim")).toBe("NW452-initial-claim.txt");
   });
@@ -46,6 +50,21 @@ describe("letters", () => {
     );
     expect(followUp).toContain("Oct 22, 2026");
     expect(followUp).not.toContain("arrived 4h 30m");
+    expect(followUp).not.toContain("Please reply in writing");
+    const rejected = renderLetter(
+      "reconsideration",
+      flight,
+      {
+        ...emptyClaim(),
+        status: "rejected",
+        submissionDate: "2026-10-22",
+        rejectionReason: "extraordinary_circumstances",
+      },
+      eligibility,
+    );
+    expect(rejected).toMatch(/extraordinary circumstances/i);
+    expect(rejected).not.toContain("This draft has not been sent");
+    expect(rejected).not.toContain("Draft prepared in Claimly");
     const accepted = renderLetter(
       "voucher-clarification",
       flight,

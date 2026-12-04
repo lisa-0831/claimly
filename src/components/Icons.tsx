@@ -145,6 +145,16 @@ export function TicketIcon({ size = 17, className }: IconProps) {
   );
 }
 
+export function InfoIcon({ size = 15, className }: IconProps) {
+  return (
+    <svg {...base(size, className)}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4" />
+      <path d="M12 8h.01" />
+    </svg>
+  );
+}
+
 export function CheckCircleIcon({ size = 15, className }: IconProps) {
   return (
     <svg {...base(size, className)}>

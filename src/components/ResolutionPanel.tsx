@@ -4,7 +4,7 @@ import { buildEvidence, evidenceProgress } from "../domain/evidence";
 import { compensationHeadline, STATUS_LABEL } from "../domain/eligibility";
 import { copyText, letterFilename, renderLetter } from "../domain/letters";
 import type { ClaimState, EligibilityResult, EvidenceId, FlightInput, NextStepPlan } from "../domain/types";
-import { PlaneIcon, ScaleIcon } from "./Icons";
+import { InfoIcon, PlaneIcon, ScaleIcon } from "./Icons";
 import { PageIntro, PrimaryButton, StickyAction } from "./Chrome";
 
 export function ResolutionPanel({
@@ -248,6 +248,10 @@ export function ResolutionPanel({
               </button>
             </div>
             <textarea data-testid="letter-draft" onChange={(event) => setDraft(event.target.value)} value={draft} />
+            <p className="letter-notice">
+              <InfoIcon size={14} />
+              <span>This is a draft. Claimly has not sent this letter. Please review it before sending it to your airline.</span>
+            </p>
             <div className="modal-actions">
               <PrimaryButton onClick={downloadLetter}>Download letter</PrimaryButton>
               <PrimaryButton onClick={copyLetter} secondary>
@@ -261,7 +265,7 @@ export function ResolutionPanel({
               </PrimaryButton>
             </div>
             <p className="arrival-hint">
-              Saved locally as {letterFilename(flight.flightNumber, plan.letter)} if you download it. Claimly does not send it. Flight date on the draft: {formatDisplayDate(flight.date)}.
+              Saved locally as {letterFilename(flight.flightNumber, plan.letter)} if you download it. Flight date on the draft: {formatDisplayDate(flight.date)}.
             </p>
           </div>
         </div>

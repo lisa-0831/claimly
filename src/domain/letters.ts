@@ -45,13 +45,8 @@ My name: [YOUR FULL NAME]
 Booking reference: [BOOKING REFERENCE]
 ${kind === "initial-claim" ? "" : "Claim reference, if I have one: [CLAIM REFERENCE]\n"}Passenger contact: [YOUR EMAIL AND PHONE]
 
-Please reply in writing. This draft has not been sent.
-
 Kind regards
-[YOUR FULL NAME]
-
----
-Draft prepared in Claimly from the details above. It is legal information for me to edit, not legal advice, and it is not a filing with any authority.`;
+[YOUR FULL NAME]`;
 }
 
 export function letterFilename(flightNumber: string, kind: LetterKind): string {
