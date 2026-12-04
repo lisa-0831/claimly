@@ -144,7 +144,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <span>
-        Educational MVP. Legal information, not legal advice. Claimly does not guarantee compensation, file a claim, refer a provider, or act as an official EU or French service.
+        Legal information, not legal advice. Claimly does not guarantee compensation, file a claim, or act as an official EU or French service.
       </span>
       <span className="footer-right">Nothing you enter is stored</span>
     </footer>
